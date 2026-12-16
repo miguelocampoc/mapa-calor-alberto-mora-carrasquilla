@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa de calor - Carlos Alberto Mora Carrasquilla - Elecciones Concejo de Barrancabermeja 2023</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top-navbar">
+      <div class="top-navbar-inner">
+        <span class="top-navbar-title"
+          >Mapa de calor - Carlos Alberto Mora Carrasquilla - Elecciones Concejo de Barrancabermeja 2023</span
+        >
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="tabs-header" role="tablist" aria-label="Vistas del reporte">
+        <button
+          id="tabBtnReport"
+          class="tab-btn active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="report"
+        >
+          Descargar Reporte
+        </button>
+        <button
+          id="tabBtnHeatmap"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="heatmap"
+        >
+          Mapa de Calor
+        </button>
+      </nav>
+
+      <section id="panelReport" class="tab-panel active" role="tabpanel">
+        <div class="report-card">
+          <div class="report-controls">
+            <div class="filter-group report-source-group">
+              <label for="reportFuente">Fuente</label>
+              <select id="reportFuente">
+                <option value="">Cargando fuentes...</option>
+              </select>
+            </div>
+            <button id="downloadBtn" class="primary-btn" type="button">
+              Descargar reporte en .xlsx
+            </button>
+          </div>
+          <p id="status" class="status-text" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="panelHeatmap" class="tab-panel" role="tabpanel">
+        <div id="heatmapAlert" class="heatmap-alert" hidden></div>
+
+        <div class="filters-card">
+          <div class="filter-group">
+            <label for="filterFuente">Fuente</label>
+            <select id="filterFuente">
+              <option value="">Cargando fuentes...</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterComuna">Comuna</label>
+            <select id="filterComuna">
+              <option value="">Todas las comunas</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterPuesto">Puesto de votación</label>
+            <select id="filterPuesto">
+              <option value="">Todos los puestos</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filterBarrio">Barrio</label>
+            <select id="filterBarrio">
+              <option value="">Todos los barrios</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button id="clearFiltersBtn" class="secondary-btn" type="button">
+              Limpiar filtros
+            </button>
+            <button id="exportFilteredBtn" class="export-btn" type="button">
+              <svg
+                class="btn-icon"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="16" y2="17" />
+                <line x1="12" y1="9" x2="12" y2="21" />
+              </svg>
+              <span>Exportar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kpis-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Votos</span>
+            <span id="kpiVotos" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">% del total</span>
+            <span id="kpiPorcentaje" class="kpi-value">0%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Puestos</span>
+            <span id="kpiPuestos" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Puesto líder</span>
+            <span id="kpiTopPuesto" class="kpi-value kpi-value-sm">—</span>
+          </div>
+          <div id="kpiComunaLiderCard" class="kpi-card">
+            <span class="kpi-label">Comuna líder</span>
+            <span id="kpiComunaLider" class="kpi-value kpi-value-sm">—</span>
+          </div>
+          <div id="kpiBarrioLiderCard" class="kpi-card">
+            <span class="kpi-label">Barrio líder</span>
+            <span id="kpiBarrioLider" class="kpi-value kpi-value-sm">—</span>
+          </div>
+        </div>
+
+        <div class="map-wrapper">
+          <div id="heatmapCanvas"></div>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
